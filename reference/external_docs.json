@@ -1,0 +1,42 @@
+{
+  "description": "External IRS documents referenced by manual_field_list.csv",
+  "documents": {
+    "pub_3": {
+      "title": "Publication 3 - Armed Forces' Tax Guide",
+      "description": "Tax information for active members of the U.S. Armed Forces, including combat zone exclusions and deadline extensions",
+      "url_html": "https://www.irs.gov/publications/p3",
+      "url_pdf": "https://www.irs.gov/pub/irs-pdf/p3.pdf",
+      "url_about": "https://www.irs.gov/forms-pubs/about-publication-3",
+      "applies_to": ["combat_zone_name", "combat_zone_checkbox", "nontaxable_combat_pay_election"]
+    },
+    "pub_538": {
+      "title": "Publication 538 - Accounting Periods and Methods",
+      "description": "Rules for tax years, fiscal years, and accounting methods for individuals and businesses",
+      "url_html": "https://www.irs.gov/publications/p538",
+      "url_pdf": "https://www.irs.gov/pub/irs-pdf/p538.pdf",
+      "url_about": "https://www.irs.gov/forms-pubs/about-publication-538",
+      "applies_to": ["tax_year_beginning", "tax_year_ending_month", "tax_year_ending_year"]
+    },
+    "pub_559": {
+      "title": "Publication 559 - Survivors, Executors, and Administrators",
+      "description": "Information for those in charge of a deceased person's estate, including filing final returns",
+      "url_html": "https://www.irs.gov/publications/p559",
+      "url_pdf": "https://www.irs.gov/pub/irs-pdf/p559.pdf",
+      "url_about": "https://www.irs.gov/forms-pubs/about-publication-559",
+      "applies_to": ["deceased_month", "deceased_day", "deceased_year", "deceased_spouse_month", "deceased_spouse_day", "deceased_spouse_year", "deceased_checkbox"]
+    },
+    "26_cfr_301.9100-2": {
+      "title": "26 CFR § 301.9100-2 - Automatic Extensions",
+      "description": "Treasury Regulation providing automatic extensions of time to make certain regulatory elections",
+      "url_html": "https://www.ecfr.gov/current/title-26/section-301.9100-2",
+      "url_legal": "https://www.law.cornell.edu/cfr/text/26/301.9100-2",
+      "applies_to": ["filed_pursuant_to_section_301_9100_2", "other_filed_pursuant_checkbox"]
+    },
+    "fec_public_funding": {
+      "title": "Presidential Election Campaign Fund",
+      "description": "FEC information about public funding of presidential elections through the $3 tax checkoff",
+      "url_html": "https://www.fec.gov/introduction-campaign-finance/understanding-ways-support-federal-candidates/presidential-elections/public-funding-presidential-elections/",
+      "applies_to": ["presidential_campaign_you", "presidential_campaign_spouse"]
+    }
+  }
+}

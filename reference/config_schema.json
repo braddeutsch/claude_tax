@@ -1,0 +1,411 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "1040 Tax Return Configuration",
+  "description": "Complete schema for all non-calculated fields on IRS Form 1040. Each field maps to a PDF form field.",
+
+  "type": "object",
+  "properties": {
+
+    "tax_year_info": {
+      "description": "For fiscal year filers or special situations (most taxpayers leave blank)",
+      "type": "object",
+      "properties": {
+        "tax_year_beginning": { "type": "string", "pdf_field": "f1_01", "description": "Only if fiscal year" },
+        "tax_year_ending_month": { "type": "string", "pdf_field": "f1_02" },
+        "tax_year_ending_year": { "type": "string", "pdf_field": "f1_03" }
+      }
+    },
+
+    "special_situations": {
+      "description": "Combat zone, deceased taxpayer, and other special filing situations",
+      "type": "object",
+      "properties": {
+        "combat_zone_name": { "type": "string", "pdf_field": "f1_04" },
+        "combat_zone_checkbox": { "type": "boolean", "pdf_field": "c1_2" },
+        "nontaxable_combat_pay_election": { "type": "number", "pdf_field": "f1_56" },
+        "deceased_checkbox": { "type": "boolean", "pdf_field": "c1_3" },
+        "deceased_month": { "type": "string", "pdf_field": "f1_05" },
+        "deceased_day": { "type": "string", "pdf_field": "f1_06" },
+        "deceased_year": { "type": "string", "pdf_field": "f1_07" },
+        "deceased_spouse_month": { "type": "string", "pdf_field": "f1_08" },
+        "deceased_spouse_day": { "type": "string", "pdf_field": "f1_09" },
+        "deceased_spouse_year": { "type": "string", "pdf_field": "f1_10" },
+        "filed_pursuant_to_section_301_9100_2": { "type": "boolean", "pdf_field": "c1_1" },
+        "other_filed_pursuant_checkbox": { "type": "boolean", "pdf_field": "c1_4" },
+        "other_description_1": { "type": "string", "pdf_field": "f1_11" },
+        "other_description_2": { "type": "string", "pdf_field": "f1_12" },
+        "other_description_3": { "type": "string", "pdf_field": "f1_13" }
+      }
+    },
+
+    "taxpayer": {
+      "description": "Primary taxpayer information",
+      "type": "object",
+      "required": ["first_name", "last_name", "ssn"],
+      "properties": {
+        "first_name": { "type": "string", "pdf_field": "f1_14" },
+        "last_name": { "type": "string", "pdf_field": "f1_15" },
+        "ssn": { "type": "string", "pattern": "^\\d{3}-?\\d{2}-?\\d{4}$", "pdf_field": "f1_16" },
+        "occupation": { "type": "string", "pdf_field": "f2_40" },
+        "identity_protection_pin": { "type": "string", "pdf_field": "f2_41" },
+        "phone": { "type": "string", "pdf_field": "f2_44" },
+        "email": { "type": "string", "pdf_field": "f2_45" },
+        "born_before_jan_2_1961": { "type": "boolean", "pdf_field": "c2_5", "description": "Age 65+ by end of tax year" },
+        "is_blind": { "type": "boolean", "pdf_field": "c2_6" },
+        "can_be_claimed_as_dependent": { "type": "boolean", "pdf_field": "c2_1", "description": "Someone else can claim you" }
+      }
+    },
+
+    "spouse": {
+      "description": "Spouse information (for MFJ or MFS)",
+      "type": ["object", "null"],
+      "properties": {
+        "first_name": { "type": "string", "pdf_field": "f1_17" },
+        "last_name": { "type": "string", "pdf_field": "f1_18" },
+        "ssn": { "type": "string", "pattern": "^\\d{3}-?\\d{2}-?\\d{4}$", "pdf_field": "f1_19" },
+        "occupation": { "type": "string", "pdf_field": "f2_42" },
+        "identity_protection_pin": { "type": "string", "pdf_field": "f2_43" },
+        "born_before_jan_2_1961": { "type": "boolean", "pdf_field": "c2_7" },
+        "is_blind": { "type": "boolean", "pdf_field": "c2_8" },
+        "can_be_claimed_as_dependent": { "type": "boolean", "pdf_field": "c2_2" },
+        "is_nonresident_alien": { "type": "boolean", "pdf_field": "c1_9" },
+        "nonresident_alien_name": { "type": "string", "pdf_field": "f1_30", "description": "If treating as resident" }
+      }
+    },
+
+    "address": {
+      "description": "Mailing address",
+      "type": "object",
+      "required": ["street", "city", "state", "zip"],
+      "properties": {
+        "street": { "type": "string", "pdf_field": "f1_20" },
+        "apartment": { "type": "string", "pdf_field": "f1_21" },
+        "city": { "type": "string", "pdf_field": "f1_22" },
+        "state": { "type": "string", "maxLength": 2, "pdf_field": "f1_23" },
+        "zip": { "type": "string", "pdf_field": "f1_24" },
+        "foreign_country_name": { "type": "string", "pdf_field": "f1_25" },
+        "foreign_province_state_county": { "type": "string", "pdf_field": "f1_26" },
+        "foreign_postal_code": { "type": "string", "pdf_field": "f1_27" },
+        "main_home_in_us": { "type": "boolean", "pdf_field": "c1_5", "description": "Required for certain credits" }
+      }
+    },
+
+    "filing_status": {
+      "description": "Filing status selection (exactly one must be true)",
+      "type": "object",
+      "properties": {
+        "single": { "type": "boolean", "pdf_field": "c1_8[0]", "pdf_state": "/1" },
+        "married_filing_jointly": { "type": "boolean", "pdf_field": "c1_8[1]", "pdf_state": "/2" },
+        "married_filing_separately": { "type": "boolean", "pdf_field": "c1_8[2]", "pdf_state": "/3" },
+        "head_of_household": { "type": "boolean", "pdf_field": "c1_8[0]", "pdf_state": "/4" },
+        "qualifying_surviving_spouse": { "type": "boolean", "pdf_field": "c1_8[1]", "pdf_state": "/5" },
+        "mfs_spouse_name": { "type": "string", "pdf_field": "f1_28", "description": "Required if MFS" },
+        "hoh_qss_qualifying_person_name": { "type": "string", "pdf_field": "f1_29", "description": "Required if HOH or QSS" },
+        "mfs_hoh_lived_apart_last_6_months": { "type": "boolean", "pdf_field": "c1_32", "description": "Lived apart from spouse" },
+        "spouse_itemizes_separately": { "type": "boolean", "pdf_field": "c2_3", "description": "If MFS and spouse itemizes" },
+        "dual_status_alien": { "type": "boolean", "pdf_field": "c2_4" }
+      }
+    },
+
+    "presidential_campaign_fund": {
+      "description": "$3 to Presidential Election Campaign Fund",
+      "type": "object",
+      "properties": {
+        "taxpayer": { "type": "boolean", "pdf_field": "c1_6" },
+        "spouse": { "type": "boolean", "pdf_field": "c1_7" }
+      }
+    },
+
+    "digital_assets": {
+      "description": "Digital assets (cryptocurrency) question",
+      "type": "object",
+      "properties": {
+        "received_sold_exchanged_or_disposed": { "type": "boolean" },
+        "yes": { "type": "boolean", "pdf_field": "c1_10[0]", "pdf_state": "/1" },
+        "no": { "type": "boolean", "pdf_field": "c1_10[1]", "pdf_state": "/2" }
+      }
+    },
+
+    "dependents": {
+      "description": "Up to 4 dependents (use more_than_four_dependents if more)",
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["first_name", "last_name", "ssn", "relationship"],
+        "properties": {
+          "first_name": { "type": "string", "pdf_fields": ["f1_31", "f1_32", "f1_33", "f1_34"] },
+          "last_name": { "type": "string", "pdf_fields": ["f1_35", "f1_36", "f1_37", "f1_38"] },
+          "ssn": { "type": "string", "pdf_fields": ["f1_39", "f1_40", "f1_41", "f1_42"] },
+          "relationship": { "type": "string", "pdf_fields": ["f1_43", "f1_44", "f1_45", "f1_46"] },
+          "lived_with_you": { "type": "boolean", "pdf_fields": ["c1_12", "c1_14", "c1_16", "c1_18"] },
+          "lived_in_us": { "type": "boolean", "pdf_fields": ["c1_13", "c1_15", "c1_17", "c1_19"] },
+          "full_time_student": { "type": "boolean", "pdf_fields": ["c1_20", "c1_22", "c1_24", "c1_26"] },
+          "permanently_disabled": { "type": "boolean", "pdf_fields": ["c1_21", "c1_23", "c1_25", "c1_27"] },
+          "qualifies_for_child_tax_credit": { "type": "boolean", "pdf_fields": ["c1_28", "c1_29", "c1_30", "c1_31"], "description": "Under 17" },
+          "qualifies_for_other_dependent_credit": { "type": "boolean", "pdf_fields": ["c1_28", "c1_29", "c1_30", "c1_31"], "description": "17+ or non-CTC eligible" }
+        }
+      }
+    },
+
+    "more_than_four_dependents": {
+      "type": "boolean",
+      "pdf_field": "c1_11",
+      "description": "Check if more than 4 dependents (attach statement)"
+    },
+
+    "income": {
+      "description": "Income from various sources",
+      "type": "object",
+      "properties": {
+
+        "w2": {
+          "description": "W-2 wage income (aggregated to single values)",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "employer": { "type": "string" },
+              "box_1_wages": { "type": "number", "pdf_field": "f1_47", "aggregation": "sum" },
+              "box_2_federal_withheld": { "type": "number", "pdf_field": "f2_17", "aggregation": "sum" }
+            }
+          }
+        },
+
+        "household_employee_wages": {
+          "type": "number",
+          "pdf_field": "f1_48",
+          "description": "Line 1b: Wages not on W-2 (under $2800 from household employer)"
+        },
+
+        "tip_income": {
+          "type": "number",
+          "pdf_field": "f1_49",
+          "description": "Line 1c: Tip income not reported to employer"
+        },
+
+        "medicaid_waiver_payments": {
+          "type": "number",
+          "pdf_field": "f1_50",
+          "description": "Line 1d: Taxable Medicaid waiver payments"
+        },
+
+        "other_earned_income": {
+          "type": "object",
+          "properties": {
+            "type_description": { "type": "string", "pdf_field": "f1_54" },
+            "amount": { "type": "number", "pdf_field": "f1_55" }
+          },
+          "description": "Line 1h: Strike benefits, excess deferrals, disability pensions, etc."
+        },
+
+        "interest_1099_int": {
+          "description": "1099-INT interest income",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "payer": { "type": "string" },
+              "box_1_taxable_interest": { "type": "number", "pdf_field": "f1_59", "aggregation": "sum" },
+              "box_8_tax_exempt_interest": { "type": "number", "pdf_field": "f1_58", "aggregation": "sum" }
+            }
+          }
+        },
+
+        "dividends_1099_div": {
+          "description": "1099-DIV dividend income",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "payer": { "type": "string" },
+              "box_1a_ordinary_dividends": { "type": "number", "pdf_field": "f1_61", "aggregation": "sum" },
+              "box_1b_qualified_dividends": { "type": "number", "pdf_field": "f1_60", "aggregation": "sum" }
+            }
+          }
+        },
+
+        "dividends_includes_childs": {
+          "type": "boolean",
+          "pdf_field": "c1_33",
+          "description": "Child's dividends included (Form 8814)"
+        },
+
+        "dividends_schedule_b_attached": {
+          "type": "boolean",
+          "pdf_field": "c1_34"
+        },
+
+        "ira_distributions_1099_r": {
+          "description": "Line 4a/4b: IRA distributions",
+          "type": "object",
+          "properties": {
+            "gross_distribution": { "type": "number", "pdf_field": "f1_62" },
+            "taxable_amount": { "type": "number", "pdf_field": "f1_63", "description": "If blank on 1099-R, may need calculation" },
+            "rollover_code": { "type": "string", "pdf_field": "f1_64" },
+            "is_rollover": { "type": "boolean", "pdf_field": "c1_35" },
+            "is_roth_conversion": { "type": "boolean", "pdf_field": "c1_36" },
+            "other_code": { "type": "boolean", "pdf_field": "c1_37" }
+          }
+        },
+
+        "pensions_annuities_1099_r": {
+          "description": "Line 5a/5b: Pensions and annuities",
+          "type": "object",
+          "properties": {
+            "gross_distribution": { "type": "number", "pdf_field": "f1_65" },
+            "taxable_amount": { "type": "number", "pdf_field": "f1_66" },
+            "rollover_code": { "type": "string", "pdf_field": "f1_67" },
+            "is_rollover": { "type": "boolean", "pdf_field": "c1_38" },
+            "is_public_safety_officer": { "type": "boolean", "pdf_field": "c1_39" },
+            "other_code": { "type": "boolean", "pdf_field": "c1_40" }
+          }
+        },
+
+        "social_security_ssa_1099": {
+          "description": "Line 6a/6b: Social Security benefits",
+          "type": "object",
+          "properties": {
+            "gross_benefits": { "type": "number", "pdf_field": "f1_68", "description": "Box 5 of SSA-1099" },
+            "lump_sum_election": { "type": "boolean", "pdf_field": "c1_41" },
+            "mfs_lived_apart": { "type": "boolean", "pdf_field": "c1_42" }
+          }
+        },
+
+        "capital_gains": {
+          "description": "Line 7: Capital gains (simple cases only)",
+          "type": "object",
+          "properties": {
+            "child_unearned_income": { "type": "number", "pdf_field": "f1_71" },
+            "schedule_d_not_required": { "type": "boolean", "pdf_field": "c1_43" },
+            "includes_child_capital_gain": { "type": "boolean", "pdf_field": "c1_44" }
+          }
+        },
+
+        "withholding_1099": {
+          "description": "Federal withholding from 1099s (not W-2)",
+          "type": "number",
+          "pdf_field": "f2_18"
+        },
+
+        "other_withholding": {
+          "description": "Other federal withholding (Line 25c)",
+          "type": "number",
+          "pdf_field": "f2_19"
+        }
+      }
+    },
+
+    "schedule_1_income": {
+      "description": "Additional income from Schedule 1 (Line 8)",
+      "type": "number",
+      "pdf_field": "f1_72",
+      "note": "Populated from Schedule 1 if filed"
+    },
+
+    "schedule_1_adjustments": {
+      "description": "Adjustments from Schedule 1 (Line 10)",
+      "type": "number",
+      "pdf_field": "f1_74",
+      "note": "Populated from Schedule 1 if filed"
+    },
+
+    "charitable_contributions": {
+      "description": "Line 11b: Cash charitable contributions (if not itemizing)",
+      "type": "number",
+      "pdf_field": "f2_01"
+    },
+
+    "qualified_business_income_deduction": {
+      "description": "Line 13a: QBI deduction from Form 8995",
+      "type": "number",
+      "pdf_field": "f2_03"
+    },
+
+    "other_taxes": {
+      "description": "Additional taxes",
+      "type": "object",
+      "properties": {
+        "form_code": { "type": "string", "pdf_field": "f2_07", "description": "Line 16: Other form code" },
+        "form_8814_attached": { "type": "boolean", "pdf_field": "c2_9" },
+        "form_4972_attached": { "type": "boolean", "pdf_field": "c2_10" },
+        "other_form_attached": { "type": "boolean", "pdf_field": "c2_11" },
+        "schedule_2_amount": { "type": "number", "pdf_field": "f2_09", "description": "Line 17" },
+        "schedule_2_line_23": { "type": "number", "pdf_field": "f2_15", "description": "Line 23: Other taxes" }
+      }
+    },
+
+    "credits": {
+      "description": "Tax credits",
+      "type": "object",
+      "properties": {
+        "schedule_3_line_8": { "type": "number", "pdf_field": "f2_12", "description": "Line 20" },
+        "eic_nontaxable_combat_pay": { "type": "boolean", "pdf_field": "c2_12", "description": "Line 27b" },
+        "eic_prior_year_earned_income": { "type": "boolean", "pdf_field": "c2_13", "description": "Line 27c" },
+        "additional_ctc_checkbox": { "type": "boolean", "pdf_field": "c2_14", "description": "Line 28" },
+        "american_opportunity_credit": { "type": "number", "pdf_field": "f2_25", "description": "Line 29: From Form 8863" },
+        "schedule_3_line_15": { "type": "number", "pdf_field": "f2_27", "description": "Line 31" }
+      }
+    },
+
+    "payments": {
+      "description": "Tax payments",
+      "type": "object",
+      "properties": {
+        "estimated_tax_payments": { "type": "number", "pdf_field": "f2_21", "description": "Line 26" },
+        "estimated_tax_former_spouse_ssn": { "type": "string", "pdf_field": "f2_22", "description": "If divorced and split" }
+      }
+    },
+
+    "refund": {
+      "description": "Refund options",
+      "type": "object",
+      "properties": {
+        "form_8888_attached": { "type": "boolean", "pdf_field": "c2_15", "description": "Split refund to multiple accounts" },
+        "direct_deposit": {
+          "type": "object",
+          "properties": {
+            "routing_number": { "type": "string", "pattern": "^\\d{9}$", "pdf_field": "f2_32" },
+            "account_number": { "type": "string", "pdf_field": "f2_33" },
+            "account_type": {
+              "type": "string",
+              "enum": ["checking", "savings"],
+              "checking_pdf_field": "c2_16",
+              "savings_pdf_field": "c2_16"
+            }
+          }
+        },
+        "apply_to_next_year_estimated_tax": { "type": "number", "pdf_field": "f2_34", "description": "Line 36" }
+      }
+    },
+
+    "third_party_designee": {
+      "description": "Authorize someone to discuss return with IRS",
+      "type": "object",
+      "properties": {
+        "authorize": { "type": "boolean" },
+        "yes": { "type": "boolean", "pdf_field": "c2_17[0]" },
+        "no": { "type": "boolean", "pdf_field": "c2_17[1]" },
+        "name": { "type": "string", "pdf_field": "f2_37" },
+        "phone": { "type": "string", "pdf_field": "f2_38" },
+        "pin": { "type": "string", "pdf_field": "f2_39" }
+      }
+    },
+
+    "paid_preparer": {
+      "description": "Paid preparer information (if applicable)",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "pdf_field": "f2_46" },
+        "ptin": { "type": "string", "pdf_field": "f2_47" },
+        "self_employed": { "type": "boolean", "pdf_field": "c2_18" },
+        "firm_name": { "type": "string", "pdf_field": "f2_48" },
+        "firm_phone": { "type": "string", "pdf_field": "f2_49" },
+        "firm_address": { "type": "string", "pdf_field": "f2_50" },
+        "firm_ein": { "type": "string", "pdf_field": "f2_51" }
+      }
+    }
+  },
+
+  "required": ["taxpayer", "address", "filing_status"]
+}

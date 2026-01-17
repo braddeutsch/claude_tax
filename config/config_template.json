@@ -1,0 +1,66 @@
+{
+  "tax_year": 2025,
+
+  "taxpayer": {
+    "first_name": "",
+    "last_name": "",
+    "ssn": "",
+    "occupation": "",
+    "phone": "",
+    "email": "",
+    "born_before_jan_2_1961": false,
+    "is_blind": false,
+    "can_be_claimed_as_dependent": false
+  },
+
+  "spouse": null,
+
+  "address": {
+    "street": "",
+    "apartment": "",
+    "city": "",
+    "state": "",
+    "zip": ""
+  },
+
+  "filing_status": "single",
+
+  "dependents": [],
+
+  "hoh_qualifying_person": null,
+
+  "presidential_campaign_fund": false,
+
+  "digital_assets": {
+    "received_sold_exchanged_or_disposed": false
+  },
+
+  "income": {
+    "w2": [],
+    "1099_int": [],
+    "1099_div": [],
+    "ira_distributions": null,
+    "pensions_annuities": null,
+    "social_security": null
+  },
+
+  "adjustments": {
+    "student_loan_interest": 0,
+    "educator_expenses": 0
+  },
+
+  "payments": {
+    "estimated_tax_payments": 0
+  },
+
+  "refund": {
+    "direct_deposit": false,
+    "routing_number": "",
+    "account_number": "",
+    "account_type": "checking"
+  },
+
+  "third_party_designee": {
+    "authorize": false
+  }
+}
